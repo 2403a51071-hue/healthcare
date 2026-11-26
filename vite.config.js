@@ -1,10 +1,21 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
+function stripStylesheetCrossorigin() {
+  return {
+    name: 'strip-stylesheet-crossorigin',
+    enforce: 'post',
+    transformIndexHtml(html) {
+      return html.replace(/<link rel="stylesheet" crossorigin /g, '<link rel="stylesheet" ');
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
   root: resolve(__dirname, 'src'),
   publicDir: resolve(__dirname, 'public'),
+  plugins: [stripStylesheetCrossorigin()],
   server: {
     port: 5173,
     strictPort: false,
