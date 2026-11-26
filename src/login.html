@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | HealthConnect Smart Healthcare Portal</title>
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Left Visual Banner -->
+    <aside class="auth-banner">
+      <div>
+        <a href="/index.html" class="brand-logo">
+          <img src="/images/logo.svg" alt="HealthConnect Logo" />
+          <div class="brand-logo-text">
+            <span class="brand-logo-name" style="color:#FFFFFF;">Health<span style="color:#99F6E4;">Connect</span></span>
+            <span class="brand-logo-tag" style="color:#CCFBF1;">Smart Healthcare Portal</span>
+          </div>
+        </a>
+      </div>
+
+      <div style="max-width:440px;">
+        <span class="badge" style="background:rgba(255,255,255,0.18);color:#FFFFFF;margin-bottom:1rem;">
+          <i data-lucide="shield-check" style="width:14px;height:14px;"></i>
+          Patient Portal Access
+        </span>
+        <h1 style="font-size:2.25rem;font-weight:800;line-height:1.18;margin-bottom:0.9rem;">
+          Welcome back to smarter healthcare.
+        </h1>
+        <p style="color:rgba(255,255,255,0.85);font-size:1rem;line-height:1.6;">
+          Manage upcoming video consultations, review lab reports, access digital prescriptions, and monitor your vitals from any device.
+        </p>
+      </div>
+
+      <div class="auth-banner-card">
+        <div class="flex items-center gap-3">
+          <img src="/images/hero-telehealth.jpg" alt="Telehealth Preview" style="width:58px;height:58px;border-radius:12px;object-fit:cover;" />
+          <div>
+            <div class="fw-700" style="font-size:0.95rem;">24/7 Doctor Consultations</div>
+            <div style="font-size:0.82rem;color:rgba(255,255,255,0.8);">8+ verified specialists available for video &amp; clinic appointments.</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Login Form -->
+    <main class="auth-form-panel">
+      <div class="auth-card">
+        <div class="flex items-center justify-between mb-4">
+          <a href="/index.html" class="btn btn-ghost btn-sm" style="padding-left:0.4rem;">
+            <i data-lucide="arrow-left"></i>
+            <span>Back to Home</span>
+          </a>
+          <span class="badge badge-teal">Demo Portal</span>
+        </div>
+
+        <h2 style="font-size:1.55rem;font-weight:700;color:#0F172A;margin-bottom:0.35rem;">Sign in to HealthConnect</h2>
+        <p class="text-sm text-muted mb-4">Enter your credentials to access your patient dashboard.</p>
+
+        <div class="demo-credentials-box">
+          <div>
+            <div class="fw-700 text-primary">Demo Patient Account</div>
+            <div class="text-xs text-muted">Email: <strong>patient@healthconnect.com</strong> • Pass: <strong>patient123</strong></div>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="fill-demo-btn">Auto-Fill</button>
+        </div>
+
+        <form id="login-form" novalidate class="flex" style="flex-direction:column;gap:1rem;">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon-left"><i data-lucide="mail"></i></span>
+              <input type="email" id="login-email" class="form-control has-left-icon" placeholder="patient@healthconnect.com" required />
+            </div>
+            <span class="form-error" id="login-email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon-left"><i data-lucide="lock"></i></span>
+              <input type="password" id="login-password" class="form-control has-left-icon has-right-btn" placeholder="Enter your password" required />
+              <button type="button" class="input-toggle-btn" data-toggle-password="login-password" aria-label="Show or hide password">
+                <i data-lucide="eye"></i>
+              </button>
+            </div>
+            <span class="form-error" id="login-password-error"></span>
+          </div>
+
+          <div class="flex items-center justify-between text-sm">
+            <label class="flex items-center gap-2" style="cursor:pointer;color:var(--text-secondary);">
+              <input type="checkbox" id="remember-me" style="width:16px;height:16px;accent-color:var(--primary);" />
+              <span>Remember me</span>
+            </label>
+            <a href="#" id="forgot-password-link" class="text-primary fw-600">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-full mt-2">
+            <i data-lucide="log-in"></i>
+            <span>Login to Portal</span>
+          </button>
+        </form>
+
+        <p class="text-sm text-muted mt-4" style="text-align:center;">
+          New to HealthConnect? <a href="/register.html" class="text-primary fw-600">Create a Patient Account</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./js/auth.js"></script>
+</body>
+</html>

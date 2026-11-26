@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthConnect | Smart Healthcare Portal & Online Doctor Consultation</title>
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body id="landing-page-root">
+  <!-- Navbar -->
+  <header class="site-header" id="site-header">
+    <div class="container site-nav">
+      <a href="/index.html" class="brand-logo">
+        <img src="/images/logo.svg" alt="HealthConnect Logo" />
+        <div class="brand-logo-text">
+          <span class="brand-logo-name">Health<span>Connect</span></span>
+          <span class="brand-logo-tag">Smart Healthcare</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="/pages/doctors.html">Find Doctors</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions" id="landing-nav-actions">
+        <a href="/login.html" class="btn btn-outline btn-sm">Login</a>
+        <a href="/register.html" class="btn btn-primary btn-sm">Register</a>
+      </div>
+
+      <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle navigation menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span class="pulse-dot"></span>
+            <span>24/7 Smart Telemedicine &amp; Patient Portal</span>
+          </div>
+          <h1 class="hero-title">
+            Your Health, <span>Our Priority</span>
+          </h1>
+          <p class="hero-desc">
+            Connect with trusted doctors, book appointments, and manage your health from anywhere.
+          </p>
+          <div class="hero-ctas">
+            <a href="/pages/appointments.html?book=1" class="btn btn-primary btn-lg">
+              <i data-lucide="calendar-plus"></i>
+              <span>Book an Appointment</span>
+            </a>
+            <a href="/pages/doctors.html" class="btn btn-teal-soft btn-lg">
+              <i data-lucide="stethoscope"></i>
+              <span>Find a Doctor</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>500+</strong>
+              <span>Verified Specialists</span>
+            </div>
+            <div class="hero-stat">
+              <strong>24/7</strong>
+              <span>Online Video Care</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4.9 ★</strong>
+              <span>Patient Satisfaction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img src="/images/hero-telehealth.jpg" alt="Doctor consulting a patient online via HealthConnect" />
+            <div class="hero-float-badge">
+              <i data-lucide="shield-check" style="width:15px;height:15px;color:#14B8A6;"></i>
+              <span>Encrypted Telehealth</span>
+            </div>
+            <div class="hero-float-card">
+              <div class="flex items-center gap-3">
+                <img src="/images/doctor-4.jpg" alt="Dr. Sarah Jenkins" style="width:44px;height:44px;border-radius:50%;object-fit:cover;" />
+                <div>
+                  <div class="fw-700 text-sm" style="color:#0F172A;">Dr. Sarah Jenkins</div>
+                  <div class="text-xs text-muted">Cardiologist • Next slot 03:30 PM</div>
+                </div>
+              </div>
+              <span class="badge badge-success"><span class="badge-dot"></span>Available Now</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Doctors Section -->
+    <section class="container">
+      <div class="landing-search-box">
+        <form class="landing-search-form" id="landing-search-form">
+          <div class="form-group">
+            <label class="form-label" for="landing-search-query">Search Doctor, Symptom, or Hospital</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon-left"><i data-lucide="search"></i></span>
+              <input type="text" id="landing-search-query" class="form-control has-left-icon" placeholder="e.g. Dr. Verma, Cardiology, Apollo..." />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="landing-search-spec">Specialization</label>
+            <select id="landing-search-spec" class="form-select">
+              <option value="">All Specializations</option>
+              <option value="Cardiologist">Cardiologist</option>
+              <option value="General Physician">General Physician</option>
+              <option value="Dermatologist">Dermatologist</option>
+              <option value="Neurologist">Neurologist</option>
+              <option value="Pediatrician">Pediatrician</option>
+              <option value="Gynecologist">Gynecologist</option>
+              <option value="Orthopedic">Orthopedic</option>
+              <option value="Psychiatrist">Psychiatrist</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="landing-search-avail">Availability</label>
+            <select id="landing-search-avail" class="form-select">
+              <option value="">Anytime</option>
+              <option value="Available Today">Available Today</option>
+              <option value="Tomorrow">Tomorrow</option>
+              <option value="This Week">This Week</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="height:42px;">
+            <i data-lucide="search"></i>
+            <span>Search Doctors</span>
+          </button>
+        </form>
+
+        <div class="spec-pills">
+          <span class="text-xs fw-600 text-muted">Popular:</span>
+          <button type="button" class="spec-pill" data-spec="General Physician">General Physician</button>
+          <button type="button" class="spec-pill" data-spec="Cardiologist">Cardiology</button>
+          <button type="button" class="spec-pill" data-spec="Dermatologist">Dermatology</button>
+          <button type="button" class="spec-pill" data-spec="Pediatrician">Pediatrics</button>
+          <button type="button" class="spec-pill" data-spec="Neurologist">Neurology</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Healthcare Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Comprehensive Care</span>
+          <h2 class="section-title">Smart Healthcare Services</h2>
+          <p class="section-subtitle">
+            Everything you need to consult doctors, organize lab reports, and monitor daily wellness in one modern portal.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card card-hover">
+            <div class="service-icon blue"><i data-lucide="video"></i></div>
+            <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:0.45rem;">Online Video Consultation</h3>
+            <p class="text-sm text-muted">Connect face-to-face with specialists via our intuitive consultation room with live chat.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="service-icon teal"><i data-lucide="calendar-check"></i></div>
+            <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:0.45rem;">Instant Slot Booking</h3>
+            <p class="text-sm text-muted">Browse doctor availability, compare fees, and reserve video or clinic visits in seconds.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="service-icon emerald"><i data-lucide="file-text"></i></div>
+            <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:0.45rem;">Digital Prescriptions</h3>
+            <p class="text-sm text-muted">Access structured medication schedules, dosages, and downloadable prescriptions anytime.</p>
+          </article>
+
+          <article class="card card-hover">
+            <div class="service-icon amber"><i data-lucide="activity"></i></div>
+            <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:0.45rem;">Smart Health Tracker</h3>
+            <p class="text-sm text-muted">Log heart rate, blood pressure, glucose, weight, and BMI with interactive weekly &amp; monthly charts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Doctors -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-4" style="margin-bottom:2rem;">
+          <div>
+            <span class="section-eyebrow">Top Specialists</span>
+            <h2 class="section-title" style="margin-bottom:0.25rem;">Featured Doctors</h2>
+            <p class="section-subtitle">Experienced clinicians ready to help you today.</p>
+          </div>
+          <a href="/pages/doctors.html" class="btn btn-outline">
+            <span>View All Doctors</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="grid-4" id="featured-doctors-grid"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Simple 3-Step Flow</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">Designed to get you from search to medical care in under two minutes.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="step-badge">1</div>
+            <h3 style="font-size:1.08rem;font-weight:700;margin-bottom:0.45rem;">Find Your Specialist</h3>
+            <p class="text-sm text-muted">Filter verified doctors by specialization, availability, patient rating, and consultation fee.</p>
+          </article>
+
+          <article class="card">
+            <div class="step-badge">2</div>
+            <h3 style="font-size:1.08rem;font-weight:700;margin-bottom:0.45rem;">Book Your Appointment</h3>
+            <p class="text-sm text-muted">Pick a convenient date, time slot, and consultation mode—online video or in-person clinic visit.</p>
+          </article>
+
+          <article class="card">
+            <div class="step-badge">3</div>
+            <h3 style="font-size:1.08rem;font-weight:700;margin-bottom:0.45rem;">Consult &amp; Track Health</h3>
+            <p class="text-sm text-muted">Join your online consultation, receive digital prescriptions, and monitor your vitals over time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose HealthConnect -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">About HealthConnect</span>
+          <h2 class="section-title">Why Choose HealthConnect</h2>
+          <p class="section-subtitle">
+            Built with patient clarity, clinical organization, and seamless digital accessibility at its core.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="service-icon blue"><i data-lucide="award"></i></div>
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.35rem;">Verified Clinicians</h3>
+            <p class="text-sm text-muted">Every doctor profile lists qualifications, hospital affiliation, and transparent consultation fees.</p>
+          </div>
+          <div class="card">
+            <div class="service-icon teal"><i data-lucide="folder-heart"></i></div>
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.35rem;">Centralized Records</h3>
+            <p class="text-sm text-muted">Store lab reports, diagnostic scans, allergies, and medical conditions in one organized place.</p>
+          </div>
+          <div class="card">
+            <div class="service-icon emerald"><i data-lucide="clock"></i></div>
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.35rem;">Zero Waiting Room</h3>
+            <p class="text-sm text-muted">Manage upcoming, completed, and cancelled visits online without long clinic queues.</p>
+          </div>
+          <div class="card">
+            <div class="service-icon amber"><i data-lucide="smartphone"></i></div>
+            <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.35rem;">Access Anywhere</h3>
+            <p class="text-sm text-muted">Responsive experience crafted cleanly for desktop, tablet, and mobile devices.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Patient Stories</span>
+          <h2 class="section-title">Trusted by Patients</h2>
+          <p class="section-subtitle">Real feedback on how HealthConnect simplifies everyday healthcare.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card testimonial-card">
+            <div>
+              <div class="stars mb-3">
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+              </div>
+              <p class="text-sm text-muted" style="line-height:1.65;">
+                “Booking a cardiology follow-up took less than a minute. Having my ECG report and blood pressure chart ready right inside the portal made the consultation super smooth.”
+              </p>
+            </div>
+            <div class="flex items-center gap-3 pt-2" style="border-top:1px solid var(--border); padding-top:0.85rem;">
+              <div style="width:38px;height:38px;border-radius:50%;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;">RK</div>
+              <div>
+                <div class="text-sm fw-700">Rohan Kulkarni</div>
+                <div class="text-xs text-muted">Bengaluru • Cardiac Wellness</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card testimonial-card">
+            <div>
+              <div class="stars mb-3">
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+              </div>
+              <p class="text-sm text-muted" style="line-height:1.65;">
+                “The online consultation interface and digital prescriptions are so easy to read. I never lose track of medicine timings or dosage instructions anymore.”
+              </p>
+            </div>
+            <div class="flex items-center gap-3" style="border-top:1px solid var(--border); padding-top:0.85rem;">
+              <div style="width:38px;height:38px;border-radius:50%;background:var(--secondary-light);color:var(--secondary-hover);display:flex;align-items:center;justify-content:center;font-weight:700;">SM</div>
+              <div>
+                <div class="text-sm fw-700">Sneha Menon</div>
+                <div class="text-xs text-muted">Hyderabad • General Care</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card testimonial-card">
+            <div>
+              <div class="stars mb-3">
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+                <i data-lucide="star" style="width:16px;height:16px;fill:#F59E0B;"></i>
+              </div>
+              <p class="text-sm text-muted" style="line-height:1.65;">
+                “Tracking my weekly blood glucose and weight with Chart.js graphs keeps me motivated. Clean design with zero clutter!”
+              </p>
+            </div>
+            <div class="flex items-center gap-3" style="border-top:1px solid var(--border); padding-top:0.85rem;">
+              <div style="width:38px;height:38px;border-radius:50%;background:var(--success-bg);color:var(--success-text);display:flex;align-items:center;justify-content:center;font-weight:700;">AD</div>
+              <div>
+                <div class="text-sm fw-700">Ankit Deshmukh</div>
+                <div class="text-xs text-muted">Pune • Preventive Care</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/index.html" class="brand-logo mb-3">
+            <img src="/images/logo.svg" alt="HealthConnect Logo" />
+            <div class="brand-logo-text">
+              <span class="brand-logo-name" style="color:#FFFFFF;">Health<span>Connect</span></span>
+              <span class="brand-logo-tag" style="color:#5EEAD4;">Smart Healthcare Portal</span>
+            </div>
+          </a>
+          <p class="text-sm" style="color:#94A3B8; max-width:300px; margin-top:0.75rem;">
+            A modern frontend Smart Healthcare Portal enabling appointment booking, online consultations, digital prescriptions, and personal health tracking.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Portal</h4>
+          <ul class="footer-links">
+            <li><a href="/pages/dashboard.html">Patient Dashboard</a></li>
+            <li><a href="/pages/doctors.html">Find Doctors</a></li>
+            <li><a href="/pages/appointments.html">Appointments</a></li>
+            <li><a href="/pages/consultation.html">Online Consultation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Health Tools</h4>
+          <ul class="footer-links">
+            <li><a href="/pages/medical-records.html">Medical Records</a></li>
+            <li><a href="/pages/prescriptions.html">Prescriptions</a></li>
+            <li><a href="/pages/health-tracker.html">Health Tracker</a></li>
+            <li><a href="/pages/profile.html">My Profile</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Account &amp; Demo</h4>
+          <ul class="footer-links">
+            <li><a href="/login.html">Patient Login</a></li>
+            <li><a href="/register.html">Create Account</a></li>
+            <li><span style="color:#94A3B8;">Demo: patient@healthconnect.com</span></li>
+            <li><span style="color:#94A3B8;">Pass: patient123</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 HealthConnect — Smart Healthcare Portal (College Project Demo).</span>
+        <span>Built with HTML5, CSS3, Vanilla JS, Vite &amp; Express.js</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

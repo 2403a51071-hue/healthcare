@@ -1,0 +1,22 @@
+{
+  "name": "smart-healthcare-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HealthConnect - Smart Healthcare Portal with Online Doctor Consultation",
+  "scripts": {
+    "dev": "concurrently --names \"EXPRESS,VITE\" --prefix-colors \"cyan,blue\" \"node server.js\" \"vite\"",
+    "dev:vite": "vite",
+    "dev:server": "node server.js",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "vite": "^6.2.0"
+  }
+}

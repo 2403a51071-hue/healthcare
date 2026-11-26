@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Dashboard | HealthConnect</title>
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="portal-layout" id="portal-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <aside class="sidebar" id="portal-sidebar"></aside>
+
+    <div class="portal-main">
+      <header class="topbar" id="portal-topbar"></header>
+
+      <main class="page-content">
+        <!-- Welcome Banner -->
+        <section class="welcome-banner" id="dash-welcome-banner">
+          <div>
+            <h1 style="font-size:1.65rem;font-weight:700;letter-spacing:-0.02em;" id="dash-greeting">Good day!</h1>
+            <p style="opacity:0.9;font-size:0.94rem;margin-top:0.25rem;">
+              Here is your health summary, upcoming appointments, and active prescriptions.
+            </p>
+            <div class="welcome-pills" id="dash-patient-pills"></div>
+          </div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <a href="/pages/consultation.html" class="btn" style="background:#FFFFFF;color:var(--primary);">
+              <i data-lucide="video"></i>
+              <span>Join Consultation</span>
+            </a>
+            <a href="/pages/appointments.html?book=1" class="btn" style="background:rgba(255,255,255,0.16);color:#FFFFFF;border-color:rgba(255,255,255,0.28);">
+              <i data-lucide="calendar-plus"></i>
+              <span>New Appointment</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 4 Health Summary Cards -->
+        <section class="vitals-grid" id="dash-vitals-cards"></section>
+
+        <!-- Main 2-Column Dashboard Grid -->
+        <div class="dashboard-grid">
+          <div class="dashboard-col">
+            <!-- Upcoming Appointment Hero Card -->
+            <section class="card" id="dash-upcoming-hero"></section>
+
+            <!-- Health Activity Chart -->
+            <section class="card">
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <div>
+                  <h2 style="font-size:1.1rem;font-weight:700;">Health Activity Overview</h2>
+                  <p class="text-xs text-muted">Recent measurements synced from Health Tracker</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <select id="dash-chart-metric" class="form-select" style="min-height:34px;padding:0.25rem 0.65rem;font-size:0.82rem;">
+                    <option value="heartRate">Heart Rate (bpm)</option>
+                    <option value="systolic">Systolic BP (mmHg)</option>
+                    <option value="glucose">Blood Sugar (mg/dL)</option>
+                    <option value="weight">Weight (kg)</option>
+                  </select>
+                  <a href="/pages/health-tracker.html" class="btn btn-soft btn-sm">Full Tracker</a>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="dash-health-chart"></canvas>
+              </div>
+            </section>
+
+            <!-- Recent Appointments -->
+            <section class="card">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 style="font-size:1.1rem;font-weight:700;">Recent Appointments</h2>
+                  <p class="text-xs text-muted">Your scheduled and completed visits</p>
+                </div>
+                <a href="/pages/appointments.html" class="btn btn-ghost btn-sm text-primary">View All</a>
+              </div>
+              <div class="list-stack" id="dash-recent-appointments"></div>
+            </section>
+          </div>
+
+          <div class="dashboard-col">
+            <!-- Quick Action Cards -->
+            <section class="card">
+              <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:0.85rem;">Quick Actions</h2>
+              <div class="quick-actions-grid">
+                <a href="/pages/appointments.html?book=1" class="quick-action-tile">
+                  <span class="service-icon blue" style="margin:0;width:38px;height:38px;"><i data-lucide="calendar-plus"></i></span>
+                  <div>
+                    <div class="text-sm fw-700">Book Visit</div>
+                    <div class="text-xs text-muted">Schedule slot</div>
+                  </div>
+                </a>
+                <a href="/pages/doctors.html" class="quick-action-tile">
+                  <span class="service-icon teal" style="margin:0;width:38px;height:38px;"><i data-lucide="stethoscope"></i></span>
+                  <div>
+                    <div class="text-sm fw-700">Find Doctors</div>
+                    <div class="text-xs text-muted">8+ specialists</div>
+                  </div>
+                </a>
+                <a href="/pages/medical-records.html" class="quick-action-tile">
+                  <span class="service-icon emerald" style="margin:0;width:38px;height:38px;"><i data-lucide="folder-heart"></i></span>
+                  <div>
+                    <div class="text-sm fw-700">Upload Report</div>
+                    <div class="text-xs text-muted">Labs &amp; scans</div>
+                  </div>
+                </a>
+                <a href="/pages/health-tracker.html" class="quick-action-tile">
+                  <span class="service-icon amber" style="margin:0;width:38px;height:38px;"><i data-lucide="heart-pulse"></i></span>
+                  <div>
+                    <div class="text-sm fw-700">Log Vitals</div>
+                    <div class="text-xs text-muted">Track metrics</div>
+                  </div>
+                </a>
+              </div>
+            </section>
+
+            <!-- Recent Prescriptions -->
+            <section class="card">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 style="font-size:1.1rem;font-weight:700;">Recent Prescriptions</h2>
+                  <p class="text-xs text-muted">Active medications &amp; dosage</p>
+                </div>
+                <a href="/pages/prescriptions.html" class="btn btn-ghost btn-sm text-primary">View All</a>
+              </div>
+              <div class="list-stack" id="dash-recent-prescriptions"></div>
+            </section>
+
+            <!-- 24/7 Emergency Info Card -->
+            <section class="card" style="background:var(--danger-bg);border-color:var(--danger-border);">
+              <div class="flex items-start gap-3">
+                <div style="width:40px;height:40px;border-radius:10px;background:var(--danger);color:#FFFFFF;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                  <i data-lucide="phone-call"></i>
+                </div>
+                <div>
+                  <h3 style="font-size:0.98rem;font-weight:700;color:var(--danger-text);">24/7 Emergency Helpline</h3>
+                  <p class="text-xs" style="color:var(--danger-text);margin-top:0.25rem;line-height:1.5;">
+                    For acute chest pain or medical emergencies, call national emergency services immediately at <strong>112</strong> or <strong>108</strong>.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/dashboard.js"></script>
+</body>
+</html>

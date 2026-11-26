@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Records | HealthConnect</title>
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="portal-layout" id="portal-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <aside class="sidebar" id="portal-sidebar"></aside>
+
+    <div class="portal-main">
+      <header class="topbar" id="portal-topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Medical Records</h1>
+            <p class="page-subtitle">Manage your lab reports, diagnostic scans, allergies, and medical history.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="upload-record-btn">
+            <i data-lucide="upload-cloud"></i>
+            <span>Upload Medical Report</span>
+          </button>
+        </div>
+
+        <!-- Medical History Summary: Allergies & Existing Conditions -->
+        <section class="grid-3 mb-4" style="margin-bottom:1.5rem;" id="records-history-summary"></section>
+
+        <!-- Filter & Search Bar -->
+        <section class="card mb-4" style="margin-bottom:1.5rem;">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div class="tabs" id="records-tabs">
+              <button type="button" class="tab-btn active" data-cat="All">All Records</button>
+              <button type="button" class="tab-btn" data-cat="Lab Report">Lab Reports</button>
+              <button type="button" class="tab-btn" data-cat="Diagnostic Report">Diagnostics</button>
+              <button type="button" class="tab-btn" data-cat="Uploaded Document">Uploaded Docs</button>
+            </div>
+            <div class="input-icon-wrap" style="min-width:260px;flex:0 1 340px;">
+              <span class="input-icon-left"><i data-lucide="search"></i></span>
+              <input type="search" id="records-search-input" class="form-control has-left-icon" placeholder="Search report title or lab..." />
+            </div>
+          </div>
+        </section>
+
+        <!-- Records Table Card -->
+        <section class="card">
+          <div class="table-responsive" id="records-table-wrap"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../js/records.js"></script>
+</body>
+</html>
