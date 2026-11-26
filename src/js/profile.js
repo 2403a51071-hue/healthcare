@@ -2,7 +2,7 @@
 // HealthConnect - Patient Profile, Password & Notification Preferences
 // ==========================================================================
 
-import { STORAGE_KEYS, getData, setData, getCurrentUser, updateCurrentUser } from './storage.js';
+import { STORAGE_KEYS, getData, setData, getCurrentUser, updateCurrentUser, resolveUrl } from './storage.js';
 import { initDashboardShell, showToast, refreshIcons } from './app.js';
 
 let user = initDashboardShell('profile');
@@ -28,7 +28,7 @@ if (user) {
   const modeBadge = document.getElementById('prof-mode-badge');
 
   function populateForm(u) {
-    document.getElementById('prof-photo-preview').src = u.avatar || '/images/patient-avatar.jpg';
+    document.getElementById('prof-photo-preview').src = resolveUrl(u.avatar || '/images/patient-avatar.jpg');
     document.getElementById('prof-card-name').textContent = u.fullName;
     document.getElementById('prof-card-email').textContent = u.email;
     document.getElementById('prof-card-code').textContent = u.patientCode || '#HC-88219';

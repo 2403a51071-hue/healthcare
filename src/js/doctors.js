@@ -2,7 +2,7 @@
 // HealthConnect - Find Doctors & Booking Modal Logic
 // ==========================================================================
 
-import { STORAGE_KEYS, getData, setData, generateId } from './storage.js';
+import { STORAGE_KEYS, getData, setData, generateId, resolveUrl } from './storage.js';
 import { initDashboardShell, escapeHtml, showModal, closeModal, showToast, refreshIcons } from './app.js';
 
 const user = initDashboardShell('doctors');
@@ -77,7 +77,7 @@ if (user) {
         <article class="card card-hover doctor-portal-card">
           <div>
             <div class="doctor-card-top mb-3">
-              <img src="${escapeHtml(doc.image)}" alt="${escapeHtml(doc.name)}" class="doctor-avatar" />
+              <img src="${escapeHtml(resolveUrl(doc.image))}" alt="${escapeHtml(doc.name)}" class="doctor-avatar" />
               <div style="min-width:0;flex:1;">
                 <div class="flex items-center justify-between gap-2">
                   <h3 style="font-size:1.05rem;font-weight:700;color:#0F172A;">${escapeHtml(doc.name)}</h3>
@@ -142,7 +142,7 @@ if (user) {
       title: 'Doctor Profile',
       contentHtml: `
         <div class="flex items-center gap-4 mb-4">
-          <img src="${escapeHtml(doc.image)}" alt="${escapeHtml(doc.name)}" style="width:80px;height:80px;border-radius:16px;object-fit:cover;border:2px solid var(--primary-light);" />
+          <img src="${escapeHtml(resolveUrl(doc.image))}" alt="${escapeHtml(doc.name)}" style="width:80px;height:80px;border-radius:16px;object-fit:cover;border:2px solid var(--primary-light);" />
           <div>
             <h4 style="font-size:1.2rem;font-weight:700;color:#0F172A;">${escapeHtml(doc.name)}</h4>
             <p class="text-sm text-primary fw-600">${escapeHtml(doc.specialization)} • ${doc.experience} yrs experience</p>
@@ -197,7 +197,7 @@ if (user) {
         <form id="quick-book-form" class="flex" style="flex-direction:column;gap:0.9rem;">
           <div class="list-row" style="background:var(--primary-light);border-color:var(--primary-border);">
             <div class="flex items-center gap-3">
-              <img src="${escapeHtml(doc.image)}" alt="${escapeHtml(doc.name)}" style="width:46px;height:46px;border-radius:10px;object-fit:cover;" />
+              <img src="${escapeHtml(resolveUrl(doc.image))}" alt="${escapeHtml(doc.name)}" style="width:46px;height:46px;border-radius:10px;object-fit:cover;" />
               <div>
                 <div class="fw-700 text-sm">${escapeHtml(doc.name)}</div>
                 <div class="text-xs text-muted">${escapeHtml(doc.specialization)} • Fee ₹${doc.fee}</div>

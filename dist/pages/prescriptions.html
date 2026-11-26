@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prescriptions | HealthConnect</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" crossorigin src="../assets/prescriptions-xI-ZLpgb.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/app-BzjE8TjS.js">
+  <link rel="stylesheet" href="../assets/app-CPBSCBg8.css">
+  <link rel="stylesheet" href="../assets/dashboard-CgC4s_ex.css">
+</head>
+<body>
+  <div class="portal-layout" id="portal-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <aside class="sidebar" id="portal-sidebar"></aside>
+
+    <div class="portal-main">
+      <header class="topbar" id="portal-topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Digital Prescriptions</h1>
+            <p class="page-subtitle">View active medications, dosage instructions, and past prescriptions from your doctors.</p>
+          </div>
+          <a href="./appointments.html?book=1" class="btn btn-primary">
+            <i data-lucide="calendar-plus"></i>
+            <span>Book Follow-up</span>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-4" style="margin-bottom:1.5rem;">
+          <div class="tabs" id="rx-tabs">
+            <button type="button" class="tab-btn active" data-tab="All">All</button>
+            <button type="button" class="tab-btn" data-tab="Active">Active Prescriptions</button>
+            <button type="button" class="tab-btn" data-tab="Previous">Previous Prescriptions</button>
+          </div>
+          <span class="text-sm text-muted" id="rx-count-label"></span>
+        </div>
+
+        <section class="appointments-grid" id="prescriptions-grid"></section>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

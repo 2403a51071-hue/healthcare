@@ -2,7 +2,7 @@
 // HealthConnect - Digital Prescriptions Management
 // ==========================================================================
 
-import { STORAGE_KEYS, getData, formatDate } from './storage.js';
+import { STORAGE_KEYS, getData, formatDate, resolveUrl } from './storage.js';
 import {
   initDashboardShell,
   escapeHtml,
@@ -85,7 +85,7 @@ if (user) {
               <i data-lucide="download"></i>
               <span>Download</span>
             </button>
-            <a href="/pages/appointments.html?book=1" class="btn btn-teal-soft btn-sm">
+            <a href="${resolveUrl('/pages/appointments.html?book=1')}" class="btn btn-teal-soft btn-sm">
               <i data-lucide="calendar-plus"></i>
               <span>Book Follow-up</span>
             </a>

@@ -2,7 +2,7 @@
 // HealthConnect - Online Consultation Interface (Placeholder Video + Chat)
 // ==========================================================================
 
-import { STORAGE_KEYS, getData, setData, generateId, formatDate } from './storage.js';
+import { STORAGE_KEYS, getData, setData, generateId, formatDate, resolveUrl } from './storage.js';
 import {
   initDashboardShell,
   escapeHtml,
@@ -39,7 +39,7 @@ if (user) {
   document.getElementById('consult-info-card').innerHTML = `
     <div class="flex items-center justify-between flex-wrap gap-3">
       <div class="flex items-center gap-3">
-        <img src="${escapeHtml(activeApt.doctorImage || '/images/doctor-4.jpg')}" alt="${escapeHtml(activeApt.doctorName)}" style="width:52px;height:52px;border-radius:12px;object-fit:cover;" />
+        <img src="${escapeHtml(resolveUrl(activeApt.doctorImage || '/images/doctor-4.jpg'))}" alt="${escapeHtml(activeApt.doctorName)}" style="width:52px;height:52px;border-radius:12px;object-fit:cover;" />
         <div>
           <h3 style="font-size:1.05rem;font-weight:700;">${escapeHtml(activeApt.doctorName)}</h3>
           <p class="text-sm text-primary fw-600">${escapeHtml(activeApt.specialization)} • ${escapeHtml(activeApt.hospital || 'HealthConnect Clinic')}</p>
@@ -103,7 +103,7 @@ if (user) {
         document.getElementById('doctor-video-feed').style.filter = 'grayscale(70%) brightness(0.45)';
         showToast('Consultation ended. Returning to dashboard...', 'success');
         setTimeout(() => {
-          window.location.href = '/pages/dashboard.html';
+          window.location.href = resolveUrl('/pages/dashboard.html');
         }, 1200);
       },
     });

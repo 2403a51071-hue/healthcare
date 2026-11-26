@@ -2,7 +2,7 @@
 // HealthConnect - Mock Authentication (Login & Registration)
 // ==========================================================================
 
-import { STORAGE_KEYS, getData, setData, initDemoData, generateId } from './storage.js';
+import { STORAGE_KEYS, getData, setData, initDemoData, generateId, resolveUrl } from './storage.js';
 import { showToast, showModal, closeModal, refreshIcons } from './app.js';
 
 initDemoData();
@@ -123,7 +123,7 @@ if (loginForm) {
 
     showToast(`Welcome back, ${matched.fullName}! Redirecting to dashboard...`, 'success');
     setTimeout(() => {
-      window.location.href = '/pages/dashboard.html';
+      window.location.href = resolveUrl('/pages/dashboard.html');
     }, 600);
   });
 }
@@ -216,7 +216,7 @@ if (registerForm) {
 
     showToast('Registration successful! Redirecting to login...', 'success');
     setTimeout(() => {
-      window.location.href = '/login.html';
+      window.location.href = resolveUrl('/login.html');
     }, 900);
   });
 }

@@ -2,7 +2,7 @@
 // HealthConnect - Patient Dashboard Logic
 // ==========================================================================
 
-import { STORAGE_KEYS, getData, formatDate } from './storage.js';
+import { STORAGE_KEYS, getData, formatDate, resolveUrl } from './storage.js';
 import { initDashboardShell, escapeHtml, refreshIcons } from './app.js';
 
 const user = initDashboardShell('dashboard');
@@ -122,7 +122,7 @@ function renderUpcomingHero() {
           <h2 style="font-size:1.1rem;font-weight:700;">No Upcoming Appointments</h2>
           <p class="text-sm text-muted mt-2">Schedule a consultation with one of our verified specialists.</p>
         </div>
-        <a href="/pages/appointments.html?book=1" class="btn btn-primary">Book Appointment</a>
+        <a href="${resolveUrl('/pages/appointments.html?book=1')}" class="btn btn-primary">Book Appointment</a>
       </div>
     `;
     return;
@@ -135,7 +135,7 @@ function renderUpcomingHero() {
     </div>
     <div class="flex items-center justify-between flex-wrap gap-4">
       <div class="flex items-center gap-3">
-        <img src="${escapeHtml(upcoming.doctorImage || '/images/doctor-1.jpg')}" alt="${escapeHtml(upcoming.doctorName)}" style="width:62px;height:62px;border-radius:14px;object-fit:cover;border:2px solid var(--primary-light);" />
+        <img src="${escapeHtml(resolveUrl(upcoming.doctorImage || '/images/doctor-1.jpg'))}" alt="${escapeHtml(upcoming.doctorName)}" style="width:62px;height:62px;border-radius:14px;object-fit:cover;border:2px solid var(--primary-light);" />
         <div>
           <h3 style="font-size:1.12rem;font-weight:700;color:#0F172A;">${escapeHtml(upcoming.doctorName)}</h3>
           <p class="text-sm text-primary fw-600">${escapeHtml(upcoming.specialization)} • ${escapeHtml(upcoming.hospital || 'HealthConnect Clinic')}</p>
@@ -143,11 +143,11 @@ function renderUpcomingHero() {
         </div>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
-        <a href="/pages/consultation.html?apt=${encodeURIComponent(upcoming.id)}" class="btn btn-primary">
+        <a href="${resolveUrl('/pages/consultation.html')}?apt=${encodeURIComponent(upcoming.id)}" class="btn btn-primary">
           <i data-lucide="video"></i>
           <span>Join Consultation</span>
         </a>
-        <a href="/pages/appointments.html" class="btn btn-outline">Manage</a>
+        <a href="${resolveUrl('/pages/appointments.html')}" class="btn btn-outline">Manage</a>
       </div>
     </div>
   `;
@@ -173,7 +173,7 @@ function renderRecentAppointments() {
       (a) => `
       <div class="list-row">
         <div class="flex items-center gap-3" style="min-width:0;">
-          <img src="${escapeHtml(a.doctorImage || '/images/doctor-1.jpg')}" alt="${escapeHtml(a.doctorName)}" style="width:42px;height:42px;border-radius:10px;object-fit:cover;flex-shrink:0;" />
+          <img src="${escapeHtml(resolveUrl(a.doctorImage || '/images/doctor-1.jpg'))}" alt="${escapeHtml(a.doctorName)}" style="width:42px;height:42px;border-radius:10px;object-fit:cover;flex-shrink:0;" />
           <div style="min-width:0;">
             <div class="text-sm fw-700" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(a.doctorName)}</div>
             <div class="text-xs text-muted">${escapeHtml(a.specialization)} • ${formatDate(a.date)} at ${escapeHtml(a.time)}</div>

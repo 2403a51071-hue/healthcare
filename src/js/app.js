@@ -9,6 +9,7 @@ import {
   getSession,
   getCurrentUser,
   initDemoData,
+  resolveUrl,
 } from './storage.js';
 
 export function escapeHtml(value) {
@@ -156,7 +157,7 @@ export function requireAuth() {
   const session = getSession();
   const user = getCurrentUser();
   if (!session || !user) {
-    window.location.href = '/login.html';
+    window.location.href = resolveUrl('/login.html');
     return null;
   }
   return user;
@@ -170,7 +171,7 @@ export function logoutUser() {
     danger: true,
     onConfirm: () => {
       localStorage.removeItem(STORAGE_KEYS.SESSION);
-      window.location.href = '/login.html';
+      window.location.href = resolveUrl('/login.html');
     },
   });
 }
@@ -204,8 +205,8 @@ export function initDashboardShell(activeKey) {
 
   sidebar.innerHTML = `
     <div class="sidebar-header">
-      <a href="/index.html" class="brand-logo" title="HealthConnect Home">
-        <img src="/images/logo.svg" alt="HealthConnect Logo" />
+      <a href="${resolveUrl('/index.html')}" class="brand-logo" title="HealthConnect Home">
+        <img src="${resolveUrl('/images/logo.svg')}" alt="HealthConnect Logo" />
         <div class="brand-logo-text">
           <span class="brand-logo-name">Health<span>Connect</span></span>
           <span class="brand-logo-tag">Patient Portal</span>
@@ -218,7 +219,7 @@ export function initDashboardShell(activeKey) {
 
     <nav class="sidebar-nav" aria-label="Patient portal navigation">
       ${SIDEBAR_ITEMS.map((item) => `
-        <a href="${item.href}" class="sidebar-link ${item.key === activeKey ? 'active' : ''}" title="${item.label}">
+        <a href="${resolveUrl(item.href)}" class="sidebar-link ${item.key === activeKey ? 'active' : ''}" title="${item.label}">
           <i data-lucide="${item.icon}"></i>
           <span class="nav-label">${item.label}</span>
         </a>
@@ -248,7 +249,7 @@ export function initDashboardShell(activeKey) {
     </div>
 
     <div class="topbar-right">
-      <a href="/pages/appointments.html?book=1" class="btn btn-primary btn-sm">
+      <a href="${resolveUrl('/pages/appointments.html?book=1')}" class="btn btn-primary btn-sm">
         <i data-lucide="plus"></i>
         <span>Book Appointment</span>
       </a>
@@ -269,8 +270,8 @@ export function initDashboardShell(activeKey) {
         </div>
       </div>
 
-      <a href="/pages/profile.html" class="profile-chip" title="My Profile">
-        <img src="${escapeHtml(user.avatar || '/images/patient-avatar.jpg')}" alt="${escapeHtml(user.fullName)}" id="topbar-avatar-img" />
+      <a href="${resolveUrl('/pages/profile.html')}" class="profile-chip" title="My Profile">
+        <img src="${escapeHtml(resolveUrl(user.avatar || '/images/patient-avatar.jpg'))}" alt="${escapeHtml(user.fullName)}" id="topbar-avatar-img" />
         <div class="profile-chip-meta">
           <span class="profile-chip-name" id="topbar-user-name">${escapeHtml(user.fullName)}</span>
           <span class="profile-chip-id">${escapeHtml(user.patientCode || '#HC-88219')}</span>
@@ -309,9 +310,9 @@ export function initDashboardShell(activeKey) {
     e.preventDefault();
     const q = document.getElementById('topbar-search-input').value.trim();
     if (q) {
-      window.location.href = `/pages/doctors.html?q=${encodeURIComponent(q)}`;
+      window.location.href = `${resolveUrl('/pages/doctors.html')}?q=${encodeURIComponent(q)}`;
     } else {
-      window.location.href = '/pages/doctors.html';
+      window.location.href = resolveUrl('/pages/doctors.html');
     }
   });
 
@@ -350,7 +351,7 @@ function renderNotificationsHtml(list) {
   return list
     .map(
       (n) => `
-      <a href="${escapeHtml(n.link || '#')}" class="notif-item ${n.unread ? 'unread' : ''}">
+      <a href="${escapeHtml(n.link ? resolveUrl(n.link) : '#')}" class="notif-item ${n.unread ? 'unread' : ''}">
         <span style="width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0;background:${n.unread ? 'var(--primary)' : 'var(--border-strong)'};"></span>
         <div style="min-width:0;">
           <div style="font-size:0.84rem; font-weight:600; color:var(--text);">${escapeHtml(n.title)}</div>
@@ -378,7 +379,7 @@ export function initLandingPage() {
   const user = getCurrentUser();
   if (user && navActions) {
     navActions.innerHTML = `
-      <a href="/pages/dashboard.html" class="btn btn-primary btn-sm">
+      <a href="${resolveUrl('/pages/dashboard.html')}" class="btn btn-primary btn-sm">
         <i data-lucide="layout-dashboard"></i>
         <span>Open Dashboard</span>
       </a>
@@ -394,7 +395,7 @@ export function initLandingPage() {
         (doc) => `
         <article class="card card-hover doctor-card-public">
           <div class="doctor-card-top">
-            <img src="${escapeHtml(doc.image)}" alt="${escapeHtml(doc.name)}" class="doctor-avatar" />
+            <img src="${escapeHtml(resolveUrl(doc.image))}" alt="${escapeHtml(doc.name)}" class="doctor-avatar" />
             <div style="min-width:0;">
               <h3 style="font-size:1.02rem; font-weight:700; color:#0F172A;">${escapeHtml(doc.name)}</h3>
               <p class="text-sm text-primary fw-600">${escapeHtml(doc.specialization)}</p>
@@ -407,7 +408,7 @@ export function initLandingPage() {
           </div>
           <div class="doctor-meta-row">
             <span>Consultation Fee: <strong>₹${doc.fee}</strong></span>
-            <a href="/pages/doctors.html?book=${encodeURIComponent(doc.id)}" class="btn btn-soft btn-sm">Book Now</a>
+            <a href="${resolveUrl('/pages/doctors.html')}?book=${encodeURIComponent(doc.id)}" class="btn btn-soft btn-sm">Book Now</a>
           </div>
         </article>
       `
@@ -426,14 +427,14 @@ export function initLandingPage() {
     if (q) params.set('q', q);
     if (spec) params.set('spec', spec);
     if (avail) params.set('avail', avail);
-    window.location.href = `/pages/doctors.html?${params.toString()}`;
+    window.location.href = `${resolveUrl('/pages/doctors.html')}?${params.toString()}`;
   });
 
   // Specialization quick pills
   document.querySelectorAll('.spec-pill[data-spec]').forEach((pill) => {
     pill.addEventListener('click', () => {
       const spec = pill.getAttribute('data-spec');
-      window.location.href = `/pages/doctors.html?spec=${encodeURIComponent(spec)}`;
+      window.location.href = `${resolveUrl('/pages/doctors.html')}?spec=${encodeURIComponent(spec)}`;
     });
   });
 

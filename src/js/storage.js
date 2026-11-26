@@ -481,6 +481,14 @@ export function updateCurrentUser(updates) {
   return users[idx];
 }
 
+export function resolveUrl(path) {
+  if (!path) return '';
+  if (/^(https?:|data:|blob:)/.test(path)) return path;
+  const clean = path.replace(/^\/+/, '');
+  const prefix = window.location.pathname.includes('/pages/') ? '..' : '.';
+  return `${prefix}/${clean}`;
+}
+
 export function formatDate(dateStr) {
   if (!dateStr) return 'N/A';
   const parsed = new Date(`${dateStr}T00:00:00`);

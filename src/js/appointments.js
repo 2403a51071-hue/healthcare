@@ -2,7 +2,7 @@
 // HealthConnect - Appointments Management & Booking Logic
 // ==========================================================================
 
-import { STORAGE_KEYS, getData, setData, generateId, formatDate } from './storage.js';
+import { STORAGE_KEYS, getData, setData, generateId, formatDate, resolveUrl } from './storage.js';
 import {
   initDashboardShell,
   escapeHtml,
@@ -65,7 +65,7 @@ if (user) {
         <article class="card card-hover appointment-card">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3">
-              <img src="${escapeHtml(apt.doctorImage || '/images/doctor-1.jpg')}" alt="${escapeHtml(apt.doctorName)}" style="width:56px;height:56px;border-radius:12px;object-fit:cover;border:2px solid var(--primary-light);" />
+              <img src="${escapeHtml(resolveUrl(apt.doctorImage || '/images/doctor-1.jpg'))}" alt="${escapeHtml(apt.doctorName)}" style="width:56px;height:56px;border-radius:12px;object-fit:cover;border:2px solid var(--primary-light);" />
               <div>
                 <h3 style="font-size:1.05rem;font-weight:700;color:#0F172A;">${escapeHtml(apt.doctorName)}</h3>
                 <p class="text-sm text-primary fw-600">${escapeHtml(apt.specialization)}</p>
@@ -105,7 +105,7 @@ if (user) {
             ${
               apt.status === 'Upcoming'
                 ? `
-                  <a href="/pages/consultation.html?apt=${encodeURIComponent(apt.id)}" class="btn btn-primary btn-sm">
+                  <a href="${resolveUrl('/pages/consultation.html')}?apt=${encodeURIComponent(apt.id)}" class="btn btn-primary btn-sm">
                     <i data-lucide="video"></i>
                     <span>Join Consultation</span>
                   </a>
@@ -141,7 +141,7 @@ if (user) {
       title: `Appointment ${apt.id}`,
       contentHtml: `
         <div class="flex items-center gap-3 mb-4">
-          <img src="${escapeHtml(apt.doctorImage || '/images/doctor-1.jpg')}" alt="${escapeHtml(apt.doctorName)}" style="width:60px;height:60px;border-radius:12px;object-fit:cover;" />
+          <img src="${escapeHtml(resolveUrl(apt.doctorImage || '/images/doctor-1.jpg'))}" alt="${escapeHtml(apt.doctorName)}" style="width:60px;height:60px;border-radius:12px;object-fit:cover;" />
           <div>
             <h4 style="font-size:1.1rem;font-weight:700;">${escapeHtml(apt.doctorName)}</h4>
             <p class="text-sm text-primary fw-600">${escapeHtml(apt.specialization)} • ${escapeHtml(apt.hospital || '')}</p>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Doctors | HealthConnect</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" crossorigin src="../assets/doctors-LRtB6h7D.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/app-BzjE8TjS.js">
+  <link rel="stylesheet" href="../assets/app-CPBSCBg8.css">
+  <link rel="stylesheet" href="../assets/dashboard-CgC4s_ex.css">
+</head>
+<body>
+  <div class="portal-layout" id="portal-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <aside class="sidebar" id="portal-sidebar"></aside>
+
+    <div class="portal-main">
+      <header class="topbar" id="portal-topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Find Verified Doctors</h1>
+            <p class="page-subtitle">Search specialists by name, medical field, availability, rating, or consultation fee.</p>
+          </div>
+          <span class="badge badge-primary" id="doctors-count-badge">Loading doctors...</span>
+        </div>
+
+        <!-- Filters Card -->
+        <section class="card mb-4" style="margin-bottom:1.5rem;">
+          <div class="filter-bar" style="margin-bottom:0;">
+            <div class="form-group">
+              <label class="form-label" for="doc-search-input">Search Name or Specialization</label>
+              <div class="input-icon-wrap">
+                <span class="input-icon-left"><i data-lucide="search"></i></span>
+                <input type="search" id="doc-search-input" class="form-control has-left-icon" placeholder="Doctor name, hospital, specialty..." />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="doc-spec-filter">Specialization</label>
+              <select id="doc-spec-filter" class="form-select">
+                <option value="">All Specializations</option>
+                <option value="Cardiologist">Cardiologist</option>
+                <option value="General Physician">General Physician</option>
+                <option value="Dermatologist">Dermatologist</option>
+                <option value="Neurologist">Neurologist</option>
+                <option value="Pediatrician">Pediatrician</option>
+                <option value="Gynecologist">Gynecologist</option>
+                <option value="Orthopedic">Orthopedic</option>
+                <option value="Psychiatrist">Psychiatrist</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="doc-avail-filter">Availability</label>
+              <select id="doc-avail-filter" class="form-select">
+                <option value="">Any Availability</option>
+                <option value="Available Today">Available Today</option>
+                <option value="Tomorrow">Tomorrow</option>
+                <option value="This Week">This Week</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="doc-rating-filter">Minimum Rating</label>
+              <select id="doc-rating-filter" class="form-select">
+                <option value="">Any Rating</option>
+                <option value="4.9">4.9 ★ &amp; above</option>
+                <option value="4.8">4.8 ★ &amp; above</option>
+                <option value="4.5">4.5 ★ &amp; above</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="doc-fee-filter">Consultation Fee</label>
+              <select id="doc-fee-filter" class="form-select">
+                <option value="">Any Fee</option>
+                <option value="under-500">Under ₹500</option>
+                <option value="500-700">₹500 – ₹700</option>
+                <option value="above-700">Above ₹700</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-outline" id="doc-reset-filters" style="height:42px;">
+              <i data-lucide="rotate-ccw"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Doctors Grid -->
+        <section class="doctors-grid" id="doctors-grid"></section>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

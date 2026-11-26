@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointments | HealthConnect</title>
+  <link rel="icon" type="image/svg+xml" href="../images/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" crossorigin src="../assets/appointments-Dj-aLCMQ.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/app-BzjE8TjS.js">
+  <link rel="stylesheet" href="../assets/app-CPBSCBg8.css">
+  <link rel="stylesheet" href="../assets/dashboard-CgC4s_ex.css">
+</head>
+<body>
+  <div class="portal-layout" id="portal-layout">
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+    <aside class="sidebar" id="portal-sidebar"></aside>
+
+    <div class="portal-main">
+      <header class="topbar" id="portal-topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">My Appointments</h1>
+            <p class="page-subtitle">Manage upcoming consultations, review past visits, or book a new appointment.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="open-book-modal-btn">
+            <i data-lucide="calendar-plus"></i>
+            <span>Book New Appointment</span>
+          </button>
+        </div>
+
+        <!-- Status Filter Tabs -->
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-4" style="margin-bottom:1.5rem;">
+          <div class="tabs" id="apt-tabs">
+            <button type="button" class="tab-btn active" data-tab="All">All</button>
+            <button type="button" class="tab-btn" data-tab="Upcoming">Upcoming</button>
+            <button type="button" class="tab-btn" data-tab="Completed">Completed</button>
+            <button type="button" class="tab-btn" data-tab="Cancelled">Cancelled</button>
+          </div>
+          <span class="text-sm text-muted" id="apt-summary-text"></span>
+        </div>
+
+        <!-- Appointments Grid -->
+        <section class="appointments-grid" id="appointments-grid"></section>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
